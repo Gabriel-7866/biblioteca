@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Biblioteca Escolar — Empréstimos e Devoluções</title>
+
+  <!-- Fonte Google -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg: #121212;
+      --card: #1c1c1e;
+      --accent: #0a2d7a;
+      --accent2: #123fba;
+      --text: #f5f5f5;
+      --muted: rgba(200,200,200,0.5);
+      --border: rgba(255,255,255,0.1);
+      --placeholder: rgba(200,200,200,0.3);
+    }
+
+    body{
+      margin:0;
+      font-family:"Montserrat",sans-serif;
+      background:var(--bg);
+      color:var(--text);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      height:100vh;
+    }
+
+    .card{
+      width:420px;
+      background:var(--card);
+      padding:24px;
+      border-radius:10px;
+      box-shadow:0 0 20px rgba(0,0,0,0.4);
+    }
+
+    h1{
+      margin:0 0 16px;
+      font-size:24px;
+      text-align:center;
+    }
+
+    .tabs{
+      display:flex;
+      justify-content:center;
+      gap:10px;
+      margin-bottom:16px;
+    }
+
+    .tab{
+      cursor:pointer;
+      padding:8px 16px;
+      border-bottom:3px solid transparent;
+      color:var(--muted);
+      font-weight:600;
+    }
+
+    .tab.active{
+      color:#2a8cff;
+      border-color:#2a8cff;
+    }
+
+    form{
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+    }
+
+    input, select, textarea{
+      background:transparent;
+      border:1px solid var(--border);
+      border-radius:8px;
+      padding:10px 12px;
+      color:var(--text);
+      font-size:15px;
+      outline:none;
+      transition:0.2s;
+    }
+
+    input::placeholder, textarea::placeholder{
+      color:var(--placeholder);
+    }
+
+    input:focus, select:focus, textarea:focus{
+      border-color:#2a8cff;
+    }
+
+    textarea{
+      resize:vertical;
+      min-height:80px;
+    }
+
+    .btn{
+      background:var(--accent);
+      border:none;
+      padding:12px;
+      border-radius:8px;
+      color:white;
+      font-weight:600;
+      cursor:pointer;
+      transition:0.2s;
+    }
+
+    .btn:hover{
+      background:var(--accent2);
+    }
+
+    .hidden{
+      display:none;
+    }
+
+    .row{
+      display:flex;
+      gap:10px;
+    }
+
+    .row > *{
+      flex:1;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="card">
+    <h1>Biblioteca Escolar</h1>
+
+    <div class="tabs">
+      <div class="tab active" data-target="emprestimo">Empréstimo</div>
+      <div class="tab" data-target="devolucao">Devolução</div>
+    </div>
+
+    <!-- Formulário de Empréstimo -->
+    <form id="emprestimo">
+      <input type="text" placeholder="Matrícula / RA" required>
+      <input type="text" placeholder="Nome completo" required>
+      <input type="text" placeholder="Código do livro" required>
+      <input type="text" placeholder="Título do livro" required>
+
+      <div class="row">
+        <input type="date" placeholder="Data do empréstimo">
+        <input type="date" placeholder="Data prevista de devolução">
+      </div>
+
+      <textarea placeholder="Observações"></textarea>
+
+      <button type="submit" class="btn">Registrar Empréstimo</button>
+    </form>
+
+    <!-- Formulário de Devolução -->
+    <form id="devolucao" class="hidden">
+      <input type="text" placeholder="Matrícula / RA" required>
+      <input type="text" placeholder="Código do livro" required>
+      <input type="date" placeholder="Data da devolução">
+
+      <select>
+        <option value="">Condição do livro</option>
+        <option value="bom">Bom</option>
+        <option value="danificado">Danificado</option>
+        <option value="perdido">Perdido</option>
+      </select>
+
+      <textarea placeholder="Observações"></textarea>
+
+      <button type="submit" class="btn">Registrar Devolução</button>
+    </form>
+  </div>
+
+  <script>
+    const tabs = document.querySelectorAll('.tab');
+    const forms = document.querySelectorAll('form');
+
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        // Alterna a aba ativa
+        tabs.forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+
+        // Mostra o formulário correspondente
+        forms.forEach(f => f.classList.add('hidden'));
+        document.getElementById(tab.dataset.target).classList.remove('hidden');
+      });
+    });
+
+    // Simulação de envio dos formulários
+    forms.forEach(form => {
+      form.addEventListener('submit', e => {
+        e.preventDefault();
+        alert(`Formulário de ${form.id === 'emprestimo' ? 'Empréstimo' : 'Devolução'} enviado com sucesso!`);
+        form.reset();
+      });
+    });
+  </script>
+</body>
+</html>
